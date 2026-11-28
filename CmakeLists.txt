@@ -1,0 +1,71 @@
+cmake_minimum_required(VERSION 3.22)
+
+project(Tetris LANGUAGES C CXX)
+
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+# GLFW
+add_subdirectory(thirdParty/glfw-3.5.1)
+add_subdirectory(thirdParty/glm)
+
+# GLAD 1
+add_library(glad STATIC
+    thirdParty/glad/src/glad.c
+)
+
+target_include_directories(glad PUBLIC
+    "${CMAKE_CURRENT_SOURCE_DIR}/thirdParty/glad/include"
+)
+
+# Dear ImGui
+set(IMGUI_DIR ${CMAKE_CURRENT_SOURCE_DIR}/thirdParty/imgui)
+
+add_library(imgui STATIC
+    ${IMGUI_DIR}/imgui.cpp
+    ${IMGUI_DIR}/imgui_draw.cpp
+    ${IMGUI_DIR}/imgui_tables.cpp
+    ${IMGUI_DIR}/imgui_widgets.cpp
+
+    # GLFW backend
+    ${IMGUI_DIR}/backends/imgui_impl_glfw.cpp
+
+    # OpenGL3 backend
+    ${IMGUI_DIR}/backends/imgui_impl_opengl3.cpp
+)
+
+target_include_directories(imgui PUBLIC
+    ${IMGUI_DIR}
+    ${IMGUI_DIR}/backends
+)
+
+target_link_libraries(imgui PUBLIC
+    glfw
+)
+
+# Application
+file(GLOB_RECURSE MY_SOURCES CONFIGURE_DEPENDS
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp"
+)
+
+add_executable(Tetris ${MY_SOURCES})
+
+target_include_directories(Tetris PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/include"
+)
+
+target_include_directories(Tetris PRIVATE
+"${CMAKE_CURRENT_SOURCE_DIR}/thirdParty/glad/include"
+)
+
+target_compile_definitions(Tetris PRIVATE
+    RESOURCES_PATH="${CMAKE_CURRENT_SOURCE_DIR}/resources/"
+)
+
+target_link_libraries(Tetris PRIVATE
+    glfw
+    glad
+    glm
+    imgui
+)
