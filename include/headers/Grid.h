@@ -1,0 +1,61 @@
+#pragma once
+
+#include <glad/glad.h>
+#include <GLFW/glfw3.h>
+#include <glm/glm.hpp>
+
+#include <array>
+#include <vector>
+
+#include "Shader.h"
+
+struct Vertex
+{
+	glm::vec2 pos;
+	glm::vec3 color;
+};
+
+constexpr int COLS = 10;
+constexpr int ROWS = 20;
+
+// Color lookup table: index 0 = empty, 1..7 = Tetromino colors
+static constexpr std::array<glm::vec3, 8> COLORS = {
+	glm::vec3(0.15f, 0.15f, 0.20f), // 0: Empty cell
+	glm::vec3(0.00f, 0.80f, 1.00f), // 1: I (Cyan)
+	glm::vec3(1.00f, 0.85f, 0.00f), // 2: O (Yellow)
+	glm::vec3(0.65f, 0.00f, 1.00f), // 3: T (Purple)
+	glm::vec3(0.00f, 0.85f, 0.20f), // 4: S (Green)
+	glm::vec3(1.00f, 0.15f, 0.15f), // 5: Z (Red)
+	glm::vec3(0.10f, 0.35f, 1.00f), // 6: J (Blue)
+	glm::vec3(1.00f, 0.50f, 0.00f)  // 7: L (Orange)
+};
+
+class Grid
+{
+public:
+	Grid();
+	~Grid();
+
+	Grid(const Grid&) = delete;
+	Grid& operator=(const Grid&) = delete;
+	void clear();
+
+	int& operator()(int r, int c){return cells[r * COLS + c]; }
+	const int& operator()(int r, int c) const { return cells[r * COLS + c]; }
+
+	bool isInside(int r, int c) const;
+	bool isEmpty(int r, int c) const;
+
+	void draw(Shader& shader, int screenWidth, int screenHeight);
+
+private:
+	static constexpr float CELL_WIDTH  = 2.0f / COLS;
+	static constexpr float CELL_HEIGHT = 2.0f / ROWS;
+	static constexpr float PAD         = 0.005f;
+
+	std::array<int, ROWS* COLS> cells{};
+	std::vector<Vertex> vertices;
+	GLuint VBO = 0, VAO = 0;
+
+	void addQuad(float x, float y, float w, float h, const glm::vec3& color);
+};

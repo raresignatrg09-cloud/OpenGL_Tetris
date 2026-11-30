@@ -2,6 +2,12 @@
 
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
+#include <glm/glm.hpp>
+
+static glm::vec4 fromRGBAtoFloat(int r, int g, int b, int a)
+{
+    return glm::vec4(r / 255.0f, g / 255.0f, b / 255.0f, a / 255.0f);
+}
 
 // Encapsulate GLFW window management and expose the functionality needed by the application.
 class Window
@@ -37,6 +43,8 @@ public:
 
     // Retrieve the current framebuffer dimensions, which may differ from the window dimensions.
     void getFramebufferSize(int& width, int& height) const;
+
+    void clearColor(const glm::vec4& color);
 
     Window(const Window&) = delete;
     Window& operator=(const Window&) = delete;

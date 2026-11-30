@@ -97,3 +97,11 @@ void Window::getFramebufferSize(int& width, int& height) const
 {
 	glfwGetFramebufferSize(m_window, &width, &height);
 }
+
+void Window::clearColor(const glm::vec4& color)
+{
+	glm::vec4 colorFloat = fromRGBAtoFloat(static_cast<int>(color.r), static_cast<int>(color.g), static_cast<int>(color.b), static_cast<int>(color.a));
+
+	glClearColor(colorFloat.r, colorFloat.g, colorFloat.b, colorFloat.a);
+	glClear(GL_COLOR_BUFFER_BIT);
+}
