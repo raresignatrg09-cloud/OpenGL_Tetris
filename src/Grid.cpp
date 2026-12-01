@@ -37,8 +37,11 @@ bool Grid::isEmpty(int r, int c) const
 	return isInside(r, c) && (*this)(r, c) == 0;
 }
 
-void Grid::draw(Shader& shader, int screenWidth, int screenHeight)
+void Grid::draw(const Shader& shader, const GridCells& gridCells, int screenWidth, int screenHeight)
 {
+	if (screenWidth == 0 || screenHeight == 0)
+		return;
+
 	vertices.clear();
 
 	for (int r = 0; r < ROWS; ++r)
@@ -48,12 +51,12 @@ void Grid::draw(Shader& shader, int screenWidth, int screenHeight)
 			float x = -1.0f + c * CELL_WIDTH + PAD;
 			float y = 1.0f - (r + 1) * CELL_HEIGHT + PAD;
 
-			int id = (*this)(r, c);
+			int id = gridCells[r * COLS + c];
 			const glm::vec3& color = (id >= 0 && id < static_cast<int>(COLORS.size()))
 				? COLORS[id]
 				: COLORS[0];
 
-			addQuad(x, y, CELL_WIDTH - PAD * 2, CELL_HEIGHT - PAD * 2, color);
+			addQuad(vertices, x, y, CELL_WIDTH - PAD * 2, CELL_HEIGHT - PAD * 2, color);
 		}
 	}
 
@@ -66,17 +69,4 @@ void Grid::draw(Shader& shader, int screenWidth, int screenHeight)
 	shader.use();
 	shader.setFloat("xScale", xScale);
 	glDrawArrays(GL_TRIANGLES, 0, static_cast<GLsizei>(vertices.size()));
-
-}
-
-void Grid::addQuad(float x, float y, float w, float h, const glm::vec3 & color)
-{
-	vertices.insert(vertices.end(), {
-		{ { x,     y     }, color },
-		{ { x + w, y     }, color },
-		{ { x + w, y + h }, color },
-		{ { x,     y     }, color },
-		{ { x + w, y + h }, color },
-		{ { x,     y + h }, color }
-	});
 }

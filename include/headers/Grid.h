@@ -8,12 +8,7 @@
 #include <vector>
 
 #include "Shader.h"
-
-struct Vertex
-{
-	glm::vec2 pos;
-	glm::vec3 color;
-};
+#include "Utilities.hpp"
 
 constexpr int COLS = 10;
 constexpr int ROWS = 20;
@@ -30,6 +25,8 @@ static constexpr std::array<glm::vec3, 8> COLORS = {
 	glm::vec3(1.00f, 0.50f, 0.00f)  // 7: L (Orange)
 };
 
+using GridCells = std::array<int, ROWS* COLS>;
+
 class Grid
 {
 public:
@@ -38,6 +35,7 @@ public:
 
 	Grid(const Grid&) = delete;
 	Grid& operator=(const Grid&) = delete;
+
 	void clear();
 
 	int& operator()(int r, int c){return cells[r * COLS + c]; }
@@ -46,16 +44,17 @@ public:
 	bool isInside(int r, int c) const;
 	bool isEmpty(int r, int c) const;
 
-	void draw(Shader& shader, int screenWidth, int screenHeight);
+	void draw(const Shader& shader,const GridCells& gridCells, int screenWidth, int screenHeight);
+
+
+	const GridCells& getCells() const { return cells; }
 
 private:
 	static constexpr float CELL_WIDTH  = 2.0f / COLS;
 	static constexpr float CELL_HEIGHT = 2.0f / ROWS;
 	static constexpr float PAD         = 0.005f;
 
-	std::array<int, ROWS* COLS> cells{};
+	GridCells cells{};
 	std::vector<Vertex> vertices;
 	GLuint VBO = 0, VAO = 0;
-
-	void addQuad(float x, float y, float w, float h, const glm::vec3& color);
 };

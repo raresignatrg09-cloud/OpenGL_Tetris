@@ -4,10 +4,7 @@
 #include <GLFW/glfw3.h>
 #include <glm/glm.hpp>
 
-static glm::vec4 fromRGBAtoFloat(int r, int g, int b, int a)
-{
-    return glm::vec4(r / 255.0f, g / 255.0f, b / 255.0f, a / 255.0f);
-}
+#include "Utilities.hpp"
 
 // Encapsulate GLFW window management and expose the functionality needed by the application.
 class Window
