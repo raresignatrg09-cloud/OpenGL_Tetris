@@ -10,6 +10,8 @@
 #include "Shader.h"
 #include "Utilities.hpp"
 
+class Tetromino;
+
 constexpr int COLS = 10;
 constexpr int ROWS = 20;
 
@@ -46,8 +48,9 @@ public:
 
 	void draw(const Shader& shader,const GridCells& gridCells, int screenWidth, int screenHeight);
 
-
 	const GridCells& getCells() const { return cells; }
+
+	void lockPiece(const Tetromino& piece);
 
 private:
 	static constexpr float CELL_WIDTH  = 2.0f / COLS;

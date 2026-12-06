@@ -15,6 +15,7 @@ const char* TITLE = "Tetris!";
 
 constexpr float TARGET_FPS = 60.0;
 constexpr float FRAME_TIME = 1.0 / TARGET_FPS;
+constexpr float FALL_SPEED = 0.5f;
 
 // Handle application-level keyboard input, allowing the user to close the window with ESC.
 static void processInput(GLFWwindow* window, const Grid& grid, Tetromino& piece, float dt)
@@ -30,21 +31,26 @@ static void processInput(GLFWwindow* window, const Grid& grid, Tetromino& piece,
     if (moveTimer < MOVE_DELAY)
         return;
 
-    int dCol = 0;
-    int dRow = 0;
-
-    if (glfwGetKey(window, GLFW_KEY_LEFT) == GLFW_PRESS)
-        dCol = -1;
-    else if (glfwGetKey(window, GLFW_KEY_RIGHT) == GLFW_PRESS)
-        dCol = 1;
-    else if (glfwGetKey(window, GLFW_KEY_DOWN) == GLFW_PRESS)
-        dRow = 1;
-
-    if (dRow != 0 || dCol != 0)
+    if (glfwGetKey(window, GLFW_KEY_LEFT) == GLFW_PRESS || glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS)
     {
-        piece.move(grid, dRow, dCol);
+        piece.move(grid, 0, -1);
         moveTimer = 0.0f;
     }
+    else if (glfwGetKey(window, GLFW_KEY_RIGHT) == GLFW_PRESS || glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS)
+    {
+        piece.move(grid, 0, 1);
+        moveTimer = 0.0f;
+    }
+    else if (glfwGetKey(window, GLFW_KEY_DOWN) == GLFW_PRESS || glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS)
+    {
+        piece.move(grid, 1, 0);
+        moveTimer = 0.0f;
+    }
+	else if (glfwGetKey(window, GLFW_KEY_R) == GLFW_PRESS)
+	{
+		piece.rotate();
+		moveTimer = 0.0f;
+	}
 }
 
 // Keep the OpenGL viewport synchronized with the actual framebuffer dimensions.
@@ -64,8 +70,9 @@ int main()
     
     Grid grid;
 
-	Tetromino piece(Type::T, 3, 0);
+    Tetromino piece = Tetromino(static_cast<Type>(rand() % 7), 3, 0);
 
+    float fallTimer = 0.0f;
 	float lastFrame = glfwGetTime();
 
     while (!window.shouldClose())
@@ -79,6 +86,17 @@ int main()
         lastFrame = currentFrame;
         
         processInput(window.getWindow(), grid, piece, dt);
+
+		fallTimer += dt;
+		if (fallTimer >= FALL_SPEED)
+		{
+			if (!piece.move(grid, 1, 0))
+			{
+				grid.lockPiece(piece);
+				piece = Tetromino(static_cast<Type>(rand() % 7), 3, 0);
+			}
+			fallTimer = 0.0f;
+		}
 
         window.clearColor({ 13,13,20,255 });
 
@@ -97,7 +115,7 @@ int main()
                 if (id == 0)
                     continue;
                 
-				int gridRow = piece.getRow() + r - 1;
+				int gridRow = piece.getRow() + r;
 				int gridCol = piece.getCol() + c;
                    
 				if (grid.isInside(gridRow, gridCol))

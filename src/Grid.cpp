@@ -1,4 +1,5 @@
 #include "headers/Grid.h"
+#include "headers/Tetromino.h"
 
 Grid::Grid()
 {
@@ -69,4 +70,26 @@ void Grid::draw(const Shader& shader, const GridCells& gridCells, int screenWidt
 	shader.use();
 	shader.setFloat("xScale", xScale);
 	glDrawArrays(GL_TRIANGLES, 0, static_cast<GLsizei>(vertices.size()));
+}
+
+void Grid::lockPiece(const Tetromino& piece)
+{
+	const Shape& shape = piece.getShape();
+
+	for (int r = 0; r < 4; ++r)
+	{
+		for (int c = 0; c < 4; ++c)
+		{
+			int id = shape[r][c];
+
+			if (id == 0)
+				continue;
+
+			int gridRow = piece.getRow() + r;
+			int gridCol = piece.getCol() + c;
+
+			if (isInside(gridRow, gridCol))
+				cells[gridRow * COLS + gridCol] = id;
+		}
+	}
 }
