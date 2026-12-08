@@ -81,7 +81,6 @@ void Tetromino::rotate()
 		{
 			if (c - minCol >= 0)
 				normalized[r][c - minCol] = rotated[r][c];
-
 		}
 	}
 

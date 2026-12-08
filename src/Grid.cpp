@@ -1,6 +1,9 @@
 #include "headers/Grid.h"
 #include "headers/Tetromino.h"
 
+#include <iostream>
+#include <format>
+
 Grid::Grid()
 {
 	glGenBuffers(1, &VBO);
@@ -90,6 +93,44 @@ void Grid::lockPiece(const Tetromino& piece)
 
 			if (isInside(gridRow, gridCol))
 				cells[gridRow * COLS + gridCol] = id;
+		}
+	}
+}
+
+void Grid::clearFullRows()
+{
+	for (int r = ROWS - 1; r >= 0; --r)
+	{
+		bool isFull = true;
+
+		for (int c = 0; c < COLS; ++c)
+		{
+			if (cells[r * COLS + c] == 0)
+			{
+				isFull = false;
+				break;
+			}
+		}
+		if (isFull)
+		{
+			for (int rowToMove = r; rowToMove > 0; --rowToMove)
+			{
+				for (int c = 0; c < COLS; ++c)
+				{
+					cells[rowToMove * COLS + c] = cells[(rowToMove - 1) * COLS + c];
+				}
+			}
+
+			for (int c = 0; c < COLS; ++c)
+			{
+				cells[c] = 0;
+			}
+
+			r++;
+
+			score+=10;
+
+			std::cout <<std::format("Score: {}\n", score);
 		}
 	}
 }

@@ -12,9 +12,6 @@
 
 class Tetromino;
 
-constexpr int COLS = 10;
-constexpr int ROWS = 20;
-
 // Color lookup table: index 0 = empty, 1..7 = Tetromino colors
 static constexpr std::array<glm::vec3, 8> COLORS = {
 	glm::vec3(0.15f, 0.15f, 0.20f), // 0: Empty cell
@@ -51,11 +48,10 @@ public:
 	const GridCells& getCells() const { return cells; }
 
 	void lockPiece(const Tetromino& piece);
+	void clearFullRows();
 
 private:
-	static constexpr float CELL_WIDTH  = 2.0f / COLS;
-	static constexpr float CELL_HEIGHT = 2.0f / ROWS;
-	static constexpr float PAD         = 0.005f;
+	unsigned int score = 0;
 
 	GridCells cells{};
 	std::vector<Vertex> vertices;
