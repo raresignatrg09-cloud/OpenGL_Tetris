@@ -10,6 +10,7 @@
 #include "headers/Shader.h"
 #include "headers/Grid.h"
 #include "headers/Tetromino.h"
+#include "headers/TextRenderer.h"
 
 class Game
 {
@@ -26,6 +27,7 @@ private:
 
 	Grid grid;
 	Tetromino piece;
+	TextRenderer textRenderer;
 
 	float fallTimer = 0.0f;
 	float lastFrame = 0.0f;

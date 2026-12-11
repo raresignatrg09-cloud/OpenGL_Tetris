@@ -46,6 +46,7 @@ public:
 	void draw(const Shader& shader,const GridCells& gridCells, int screenWidth, int screenHeight);
 
 	const GridCells& getCells() const { return cells; }
+	unsigned int getScore() const { return score; }
 
 	void lockPiece(const Tetromino& piece);
 	void clearFullRows();

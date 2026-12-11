@@ -9,6 +9,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 # GLFW
 add_subdirectory(thirdParty/glfw-3.5.1)
 add_subdirectory(thirdParty/glm)
+add_subdirectory(thirdParty/freetype)
 
 # GLAD 1
 add_library(glad STATIC
@@ -68,4 +69,5 @@ target_link_libraries(Tetris PRIVATE
     glad
     glm
     imgui
+    freetype
 )

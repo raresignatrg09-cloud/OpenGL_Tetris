@@ -13,8 +13,27 @@ class Shader
 public:
 	unsigned int ID = 0;
 
+	Shader() = default;
+
 	Shader(const char* vertexPath, const char* fragmentPath);
 	~Shader();
+
+    Shader(const Shader&) = delete;
+    Shader& operator=(const Shader&) = delete;
+
+    Shader(Shader&& other) noexcept : ID(other.ID) {
+        other.ID = 0;
+    }
+
+    // Allow move assignment
+    Shader& operator=(Shader&& other) noexcept {
+        if (this != &other) {
+            if (ID != 0) glDeleteProgram(ID);
+            ID = other.ID;
+            other.ID = 0; // Prevents the temporary's destructor from deleting the program!
+        }
+        return *this;
+    }
 
 	void use() const;
 	
@@ -30,9 +49,6 @@ public:
     void setMat2(const std::string& name, const glm::mat2& mat) const;
     void setMat3(const std::string& name, const glm::mat3& mat) const;
     void setMat4(const std::string& name, const glm::mat4& mat) const;
-
-    Shader(const Shader&) = delete;
-    Shader& operator=(const Shader&) = delete;
 
 private:
     void checkCompileErrors(unsigned int shader, const std::string& type) const;

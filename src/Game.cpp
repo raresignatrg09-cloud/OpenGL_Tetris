@@ -1,4 +1,5 @@
 #include "headers/Game.h"
+#include <format>
 
 Game::Game(int width, int height, const char* title)
 	: window(width, height, title),
@@ -8,6 +9,10 @@ Game::Game(int width, int height, const char* title)
 	fallTimer(0.0f),
 	lastFrame(glfwGetTime())
 {
+	if (!textRenderer.init(RESOURCES_PATH"fonts/DejaVuSans.ttf", 32))
+	{
+		std::cerr << "ERROR::TEXT: Failed to initialize TextRenderer\n";
+	}
 }
 
 void Game::run()
@@ -57,6 +62,19 @@ void Game::draw()
     }
 
     grid.draw(shader, renderGrid, width, height);
+
+    textRenderer.setProjection(
+        static_cast<float>(width),
+        static_cast<float>(height)
+    );
+    
+    textRenderer.renderText(
+        std::format("ניקוד: {}", grid.getScore()),
+        10.0f,
+        30.0f,
+        1.0f,
+		fromRGBAtoFloat(255, 255, 255, 255)
+    );
 
     window.swapBuffers();
     window.pollEvents();
