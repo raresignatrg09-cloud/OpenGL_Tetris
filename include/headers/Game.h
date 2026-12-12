@@ -20,6 +20,11 @@ public:
 
 	void draw();
 	void update(float dt);
+	
+	void drawGrid(int screenWidth, int screenHeight);
+	void drawText(int screenWidth, int screenHeight);
+	void resetGame();
+	bool canPlacePiece();
 
 private:
 	Window window;
@@ -31,7 +36,9 @@ private:
 
 	float fallTimer = 0.0f;
 	float lastFrame = 0.0f;
+	bool isGameOver = false;
+	unsigned int highScore = 0;
 
-	static void processInput(GLFWwindow* window, const Grid& grid, Tetromino& piece, float dt);
+	void processInput(GLFWwindow* window, float dt);
 	static void framebuffer_size_callback(GLFWwindow* window, int width, int height);
 };

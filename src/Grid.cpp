@@ -1,9 +1,6 @@
 #include "headers/Grid.h"
 #include "headers/Tetromino.h"
 
-#include <iostream>
-#include <format>
-
 Grid::Grid()
 {
 	glGenBuffers(1, &VBO);

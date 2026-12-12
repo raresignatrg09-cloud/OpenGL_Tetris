@@ -47,6 +47,7 @@ public:
 
 	const GridCells& getCells() const { return cells; }
 	unsigned int getScore() const { return score; }
+	void setScore(unsigned int newScore) { score = newScore; }
 
 	void lockPiece(const Tetromino& piece);
 	void clearFullRows();

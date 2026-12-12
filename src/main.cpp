@@ -1,14 +1,3 @@
-#include <glad/glad.h>
-#include <GLFW/glfw3.h>
-#include <iostream>
-#include <algorithm>
-#include <glm/glm.hpp>
-
-#include "headers/Window.h"
-#include "headers/Shader.h"
-#include "headers/Grid.h"
-#include "headers/Tetromino.h"
-
 #include "headers/Game.h"
 
 constexpr int WIDTH = 800;
