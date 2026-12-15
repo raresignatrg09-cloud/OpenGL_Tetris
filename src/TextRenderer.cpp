@@ -60,15 +60,6 @@ bool TextRenderer::init(const std::string& fontPath, unsigned int fontSize)
 
     shader.use();
 
-    std::cout << "Projection location: "
-        << glGetUniformLocation(shader.ID, "projection") << '\n';
-
-    std::cout << "Text color location: "
-        << glGetUniformLocation(shader.ID, "textColor") << '\n';
-
-    std::cout << "Texture location: "
-        << glGetUniformLocation(shader.ID, "text") << '\n';
-
     initialized = true;
     return true;
 }

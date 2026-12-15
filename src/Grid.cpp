@@ -126,8 +126,6 @@ void Grid::clearFullRows()
 			r++;
 
 			score += 10;
-
-			std::cout <<std::format("Score: {}\n", score);
 		}
 	}
 }
