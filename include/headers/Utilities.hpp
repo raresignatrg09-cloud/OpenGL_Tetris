@@ -25,7 +25,7 @@ static void addQuad(std::vector<Vertex>& vertices,float x, float y, float w, flo
 
 static constexpr float TARGET_FPS = 60.0;
 static constexpr float FRAME_TIME = 1.0 / TARGET_FPS;
-static float FALL_SPEED = 0.5f;
+static constexpr float FALL_SPEED = 0.5f;
 
 constexpr int COLS = 10;
 constexpr int ROWS = 20;
