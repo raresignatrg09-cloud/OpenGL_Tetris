@@ -299,11 +299,17 @@ void Game::processInput(GLFWwindow* window, float dt)
 	}
 
 	// Rotate the piece when 'R' is pressed.
-    else if (glfwGetKey(window, GLFW_KEY_R) == GLFW_PRESS)
+    static bool rWasPressed = false;
+
+    bool rIsPressed = (glfwGetKey(window, GLFW_KEY_R) == GLFW_PRESS)|| (glfwGetKey(window, GLFW_KEY_UP) == GLFW_PRESS);
+
+    if (rIsPressed && !rWasPressed)
     {
         piece.rotate();
         moveTimer = 0.0f;
-	}
+    }
+
+    rWasPressed = rIsPressed;
 	
     // Detect a new press of Space.
     // This prevents the action from repeating while held.
