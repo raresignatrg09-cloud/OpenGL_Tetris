@@ -46,10 +46,6 @@ public:
 	// Clears the grid by setting all cells to empty (ID 0).
 	void clear();
 
-	// Provides access to the grid cells using row and column indices.
-	int& operator()(int r, int c){return cells[r * COLS + c]; }
-	const int& operator()(int r, int c) const { return cells[r * COLS + c]; }
-
 	// Checks if the specified row and column are within the grid boundaries.
 	bool isInside(int r, int c) const;
 
